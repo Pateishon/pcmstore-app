@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>PCMSTORE</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PCMSTORE">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#121212">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#121212;color:#fff;font-family:-apple-system,Arial,sans-serif;text-align:center}
+img{width:180px;height:180px}
+a{background:#6750C8;color:#fff;text-decoration:none;padding:14px 28px;border-radius:10px;font-size:17px}
+p{color:#B3B3B3;font-size:15px;line-height:1.5;margin:0 28px;max-width:340px}
+</style>
+</head>
+<body>
+<img src="apple-touch-icon.png" alt="PCM">
+<a id="abrir" href="https://script.google.com/macros/s/AKfycbx2knKkxwSgX7JYzcALfA9n_uemQm5wQfCS7mpS7qNUqljcJRdD6EJ8ffmK-HF_sdh85A/exec">Abrir la app</a>
+<p id="ayuda">Para instalarla en el iPhone: toca Compartir y luego "Agregar a inicio".</p>
+<script>
+// Abierta desde el ícono: entra directo a la app. En el navegador se queda aquí para poder instalarla.
+var instalada = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+if (instalada) {
+  document.getElementById('ayuda').hidden = true;
+  if (!sessionStorage.getItem('abierta')) {
+    sessionStorage.setItem('abierta', '1');
+    location.href = document.getElementById('abrir').href;
+  }
+}
+</script>
+</body>
+</html>
