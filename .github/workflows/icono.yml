@@ -1,0 +1,25 @@
+name: Crear icono
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  icono:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL -H 'Accept: image/png' -o /tmp/logo 'https://cdnx.jumpseller.com/pcmstore/image/86120509/resize/512/512?1797426680'
+          pip install -q pillow
+          python3 -c "
+          from PIL import Image
+          im = Image.open('/tmp/logo').convert('RGBA')
+          im = im.crop(im.getbbox())
+          im.thumbnail((144, 144), Image.LANCZOS)
+          b = Image.new('RGBA', (180, 180), '#121212')
+          b.alpha_composite(im, ((180 - im.width) // 2, (180 - im.height) // 2))
+          b.convert('RGB').save('apple-touch-icon.png')"
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add apple-touch-icon.png
+          git commit -m 'Icono con el logo'
+          git push
